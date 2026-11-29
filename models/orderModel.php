@@ -54,7 +54,32 @@ function getOrderDetails($orderId, $db) {
     $stmt = $db->prepare($sql);
     
     // ВОТ ЗДЕСЬ ДОЛЖНО БЫТЬ СТРОГО 'order_id' (как и в SQL-запросе выше)
-    $stmt->execute(['order_id' => $orderId]); 
+    $stmt->execute(['order_id' => $orderId]);
     
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
+//**
+// Получитьвсе заказы (для Админки) */
+
+function getAllOrders($db) {
+    $sql = "SELECT o.*, u.email
+    FROM orders o
+    LEFT JOIN users u ON o.user_id = u.id
+    ORDER BY o.id DESC";
+    $stmt = $db->query($sql);
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
+//**
+//  Обноваить статус заказа */
+
+function updateOrder($id, $status, $datePayment, $db) {
+    $sql = "UPDATE orders SET status = :status, data_payment = :date_payment = :date_payment WHERE id = :id";
+    $stmt = $db->prepare($sql);
+    return $stmt->execute([
+        'id' => $id,
+        'status' => $status,
+        'date_payment' => $datePayment
+    ]);
 }

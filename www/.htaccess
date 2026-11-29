@@ -45,3 +45,9 @@ RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^(.*)$ index.php [L,QSA]
 RewriteRule ^order/getdetails/$ ?controller=order&action=getdetails [QSA,L]
 
+RewriteRule ^admin/products/$ ?controller=admin&action=products [QSA,L]
+RewriteRule ^admin/editproduct/$ ?controller=admin&action=editproduct [QSA,L]
+RewriteRule ^admin/updateproduct/$ ?controller=admin&action=updateproduct [QSA,L]
+
+RewriteRule ^admin/orders/$ ?controller=admin&action=orders [QSA,L]
+RewriteRule ^admin/updateorder/$ ?controller=admin&action=updateorder [QSA,L]

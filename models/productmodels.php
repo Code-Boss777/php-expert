@@ -52,3 +52,41 @@ function getProductsFromArray($itemIds, $db) {
     $stmt->execute($itemIds);
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
+
+
+/**
+ * Получить все товары (для админки)
+ */
+
+function getAllProductsAdmin($db) {
+    $sql = "SELECT p.*, c.name as category_name
+    FROM products p
+    LEFT JOIN categories c ON p.category_id = c.id
+    ORDER BY p.id DESC";
+    $stmt = $db->query($sql);
+    return $stmt->fetchALL(PDO::FETCH_ASSOC);
+}
+
+/**
+ *  Обновить данные товара 
+ */
+
+function updateProduct($id, $name, $price, $categoryId, $description, $status, $db) {
+    $sql = "UPDATE products
+    SET name = :name,
+        price = :price,
+        category_id = :category_id,
+        description = :description,
+        status = :status
+    WHERE id = :id";
+
+    $stmt = $db->prepare($sql);
+    return $stmt->execute([
+        'id' => $id,
+        'name' => $name,
+        'price' => $price,
+        'category_id' => $categoryId,
+        'description' => $description,
+        'status' => $status
+    ]);
+}

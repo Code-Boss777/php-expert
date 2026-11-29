@@ -1,11 +1,11 @@
 <?php
-/* Smarty version 5.5.1, created on 2026-11-24 11:52:06
+/* Smarty version 5.5.1, created on 2026-11-29 06:21:51
   from 'file:adminLeftcolumn.tpl' */
 
 /* @var \Smarty\Template $_smarty_tpl */
 if ($_smarty_tpl->getCompiled()->isFresh($_smarty_tpl, array (
   'version' => '5.5.1',
-  'unifunc' => 'content_6b056c560ed2a4_38931248',
+  'unifunc' => 'content_6b0bb66f811e66_55252997',
   'has_nocache_code' => false,
   'file_dependency' => 
   array (
@@ -20,7 +20,7 @@ if ($_smarty_tpl->getCompiled()->isFresh($_smarty_tpl, array (
   array (
   ),
 ))) {
-function content_6b056c560ed2a4_38931248 (\Smarty\Template $_smarty_tpl) {
+function content_6b0bb66f811e66_55252997 (\Smarty\Template $_smarty_tpl) {
 $_smarty_current_dir = 'C:\\xampp\\htdocs\\myshop.local\\www\\views\\admin';
 ?><div id="leftColumn">
     <div id="leftMenu">
