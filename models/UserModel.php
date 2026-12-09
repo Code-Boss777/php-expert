@@ -39,17 +39,17 @@ function checkUserEmail($email, $db) {
  */
 function registerNewUser($email, $pwd, $name, $phone, $address) {
     global $db;
-    
+
     $res = ['success' => false];
-    
+
     if (checkUserEmail($email, $db)) {
         $res['message'] = 'Email уже занят';
         return $res;
     }
-    
+
     $hashedPwd = password_hash($pwd, PASSWORD_DEFAULT);
-    
-    $sql = "INSERT INTO users (email, pwd, name, phone, address) 
+
+    $sql = "INSERT INTO users (email, pwd, name, phone, address)
             VALUES (:email, :pwd, :name, :phone, :address)";
     $stmt = $db->prepare($sql);
     $stmt->execute([
@@ -59,21 +59,21 @@ function registerNewUser($email, $pwd, $name, $phone, $address) {
         'phone' => $phone,
         'address' => $address
     ]);
-    
+
     $userId = $db->lastInsertId();
-    
+
     if ($userId) {
         $res['success'] = true;
         $res['userId'] = $userId;
     } else {
         $res['message'] = 'Ошибка создания пользователя';
     }
-    
+
     return $res;
 }
 /**
  * Обновление данных пользователя (Заготовка)
- * 
+ *
  * @param string $name Имя
  * @param string $phone Телефон
  * @param string $address Адрес
@@ -117,7 +117,7 @@ $params = [
     }
 
     $sql .= " WHERE email = :email";
-    
+
     // 5. Выполняем
     $updateStmt = $db->prepare($sql);
     $updateStmt->execute($params);

@@ -17,7 +17,7 @@ function loadPage($smarty, $controllerName, $actionName = 'Index') {
 
 /**
  * Отрисовка шаблона страницы
- * 
+ *
  * @param object $smarty Шаблонизатор
  * @param string $templateName Имя файла шаблона
  */

@@ -1,11 +1,11 @@
 <?php
-/* Smarty version 5.5.1, created on 2026-11-29 06:21:51
+/* Smarty version 5.5.1, created on 2026-11-29 07:16:48
   from 'file:adminIndex.tpl' */
 
 /* @var \Smarty\Template $_smarty_tpl */
 if ($_smarty_tpl->getCompiled()->isFresh($_smarty_tpl, array (
   'version' => '5.5.1',
-  'unifunc' => 'content_6b0bb66f822845_84724067',
+  'unifunc' => 'content_6b0bc3508cca02_71595228',
   'has_nocache_code' => false,
   'file_dependency' => 
   array (
@@ -20,7 +20,7 @@ if ($_smarty_tpl->getCompiled()->isFresh($_smarty_tpl, array (
   array (
   ),
 ))) {
-function content_6b0bb66f822845_84724067 (\Smarty\Template $_smarty_tpl) {
+function content_6b0bc3508cca02_71595228 (\Smarty\Template $_smarty_tpl) {
 $_smarty_current_dir = 'C:\\xampp\\htdocs\\myshop.local\\www\\views\\admin';
 ?><h2>Добро пожаловать в панель управления!</h2>
 <p>Здесь вы можете управлять категориями, товарами и заказами.</p>

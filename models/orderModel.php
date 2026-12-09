@@ -50,12 +50,12 @@ function getOrderDetails($orderId, $db) {
             FROM purchase pu
             INNER JOIN products p ON pu.product_id = p.id
             WHERE pu.order_id = :order_id";
-            
+
     $stmt = $db->prepare($sql);
-    
+
     // ВОТ ЗДЕСЬ ДОЛЖНО БЫТЬ СТРОГО 'order_id' (как и в SQL-запросе выше)
     $stmt->execute(['order_id' => $orderId]);
-    
+
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
